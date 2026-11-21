@@ -103,11 +103,12 @@ Commutation Inductance（換流電感）
 
 ![[rectifiers_LR3.png]]
 
-如果沒有加$L_c$  電流可以瞬間 D2→Ｄ1
+如果沒有加$L_c$ 電流可以瞬間 D2→Ｄ1
 但有Lc的話，會同時有一段時間D1=ON, D2=ON
 D2轉移到D1的過程稱作Commutation
 
 Commutating Angle (u)
+
 $$
 \begin{aligned}
 L_c\frac{di_1}{dt}&=V_s\sin{\omega t}\\
@@ -122,7 +123,6 @@ $$
 Load Regulation（負載調整率）
 當負載電流改變時，電源能不能維持輸出電壓穩定
 
-
 ## [Lecture 4: Power Factor - YouTube](https://www.youtube.com/watch?v=-r0hWGcNLSI&list=PLUl4u3cNGP62UTc77mJoubhDELSC8lfR0&index=5)
 
 RMS(Root Mean Square)
@@ -131,18 +131,17 @@ x(t), y(t) are orthogonal on \[a,b\] iff $\int_{a}^{b}x(t)y(t)dt = 0$
 
 $\frac{1}{2\pi}\int_{0}^{2\pi}\sin(\omega t)\sin(\omega t+\phi)d(\omega t)=\frac{1}{2}\cos(\phi)$
 
-
 breaker主要是保護wire ?
 
- $PF=\frac{I_{1,RMS}}{I_{RMS}}\cos\phi_1=K_dK_{\theta}$
- $K_d = \frac{I_{1,RMS}}{I_{RMS}}$   distortion factor（諧波問題）
- $K_\theta=\cos(\phi_1)$ displacement factor（相位問題）
- $\phi_1$ power factor angle
+$PF=\frac{I_{1,RMS}}{I_{RMS}}\cos\phi_1=K_dK_{\theta}$
+$K_d = \frac{I_{1,RMS}}{I_{RMS}}$ distortion factor（諧波問題）
+$K_\theta=\cos(\phi_1)$ displacement factor（相位問題）
+$\phi_1$ power factor angle
 
 Harmonic↑⇒$I_{RMS}$↑⇒Distortion↑⇒Kd​↓⇒PF↓
-$\phi_1\gt0$ ⇒ $\cos\phi_1\lt1$  ⇒ PF​↓
+$\phi_1\gt0$ ⇒ $\cos\phi_1\lt1$ ⇒ PF​↓
 
-$I_{RMS}=\sqrt{I^2_{1,RMS}+I^2_{3,RMS}+I^2_{5,RMS}+...}$    
+$I_{RMS}=\sqrt{I^2_{1,RMS}+I^2_{3,RMS}+I^2_{5,RMS}+...}$  
 harmonic current不會幫忙傳輸real power但是會增加總RMS
 
 不同頻率彼此 orthogonal
@@ -154,7 +153,7 @@ Average KCL
 Average KVL
 電容 charge balance，IN PSS，$\lt i_c\gt=0$
 電感 volt-second balance，IN PSS ， $\lt v_L\gt=0$
-理想情況下的 power conservation 
+理想情況下的 power conservation
 
 Buck Converter(降壓轉換器)
 
@@ -163,19 +162,16 @@ Boost Converter(升壓轉換器)
 ![[booster_converter.png]]
 
 1. 開關ON(S導通)
-	- 電感兩端電壓$V_L=V_1$
-	- 電感電流$i_L$上升
-	- 電感儲存能量
-2. 開關OFF(S截止)
-	- 電感電流無法瞬間改變，為了維持電流方向，電感會產生一個較高電壓，電流經由二極體流向輸出
-	- 根據KVL，$V_1-V_L-V_2=0$，$V_L=V_1-V_2$，$V_L \lt 0$
-	- 電感釋放能量到輸出
-IN PSS ， $\lt v_L\gt=0$
-$D\cdot V_1 + (1-D)\cdot(V_1-V_2)=0$ (Volt-Second Balance)
-$V_2=\frac{V_1}{1-D}$，$0\lt D\lt1$
-$V_2\gt V_1$
-## [Lecture 6: DC/DC, Part 2 - YouTube](https://www.youtube.com/watch?v=UMTHJC22p7A&list=PLUl4u3cNGP62UTc77mJoubhDELSC8lfR0&index=6)
+   - 電感兩端電壓$V_L=V_1$
+   - 電感電流$i_L$上升
+   - 電感儲存能量
+2. 開關OFF(S截止) - 電感電流無法瞬間改變，為了維持電流方向，電感會產生一個較高電壓，電流經由二極體流向輸出 - 根據KVL，$V_1-V_L-V_2=0$，$V_L=V_1-V_2$，$V_L \lt 0$ - 電感釋放能量到輸出
+   IN PSS ， $\lt v_L\gt=0$
+   $D\cdot V_1 + (1-D)\cdot(V_1-V_2)=0$ (Volt-Second Balance)
+   $V_2=\frac{V_1}{1-D}$，$0\lt D\lt1$
+   $V_2\gt V_1$
 
+## [Lecture 6: DC/DC, Part 2 - YouTube](https://www.youtube.com/watch?v=UMTHJC22p7A&list=PLUl4u3cNGP62UTc77mJoubhDELSC8lfR0&index=6)
 
 Boost Converter
 $V_2=\frac{V_1}{1-D}$
@@ -186,8 +182,9 @@ $V_1I_1=\frac{V_1}{1-D}I_2$
 $I_2=I_1(1-D)$
 
 #### Power MOSFET
+
 Block +v
-Carry +,- i 
+Carry +,- i
 
 IGBT
 
@@ -196,20 +193,24 @@ Buck-boost converter
 ## [Lecture 7: DC/DC, Part 3 - YouTube](https://www.youtube.com/watch?v=O91G3Likq3w&list=PLUl4u3cNGP62UTc77mJoubhDELSC8lfR0&index=7)
 
 說明為什麼 Buck-Boost Stress 比較高
+
 - 為什麼Buck-Boost Converter的stress會比Buck Converter或是Boost Coverter高
 
-Ripple Ratio 
+Ripple Ratio
 
 $\Delta V_c=\frac{1}{C}\int i_Cdt$
-* C↑ ⇒ Voltage Ripple↓
+
+- C↑ ⇒ Voltage Ripple↓
 
 $\Delta I_L=\frac{1}{L}\int V_Ldt$
-- L↑ ⇒ Current Ripple↓
 
+- L↑ ⇒ Current Ripple↓
 
 ## [Lecture 8: DC/DC, Part 4 - YouTube](https://www.youtube.com/watch?v=sB547f1ogWc&list=PLUl4u3cNGP62UTc77mJoubhDELSC8lfR0&index=10)
 
 $R_L = \frac{D(1-D)^2TR}{2L}$
 ripple ratio $R_L$↑ ⇒ R↑ or L↓
 
-Discontinous Conduction Mode(DCM)
+CCM：Continuous Conduction Mode: 電感電流整個週期都不會降到零
+
+DCM：Discontinuous Conduction Mode: 不連續導通模式表示電感電流會在週期內降到零，並維持一段時間
