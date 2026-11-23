@@ -44,4 +44,4 @@ next-env.d.ts
 
 # obsidian
 /.obsidian
-contents/.obsidian/workspace.json
+/contents/.obsidian
