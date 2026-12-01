@@ -588,3 +588,37 @@ void tim2_1hz_init(void){
 EX12. 改用TIM2做一秒閃爍一次
 
 Update Event = 16M / (1600 \* 10000) = 1Hz， PSC = 1600 - 1，ARR = 10000 - 1
+
+EX13. PA5 LED一秒閃爍一次，使用TIM2的Compare mode，透過PA5的Alternate Function輸出。
+
+TIM1 registers:\
+CCMR: Capture/Compare Mode Register\
+OC1M[2:0]: bit4-bit6 →　Toggle mode (011)\
+
+```c
+#define OC_TOGGLE	((1U<<4) | (1U<<5))
+TIM2->CCMR1 |= OC_TOGGLE;
+```
+
+TIMx_CCER (Capture/Compare Enable Register)
+
+```c
+#define CCER_CC1E	(1U<<0)
+/*Enable tim2 ch1 in compare mode*/
+TIM2->CCER |=CCER_CC1E;
+```
+
+TIM2_CH1/TIM2_ETR → PA5 AF01 (Table9. Alternate function mapping)
+
+```c
+#define AFR5_TIM	(1U<<20)
+/*Set PA5 alternate function type to TIM2_CH1 (AF01)*/
+GPIOA->AFR[0] |=AFR5_TIM;
+```
+
+```c
+int main(void){
+	tim2_pa5_output_compare();
+	while(1){}
+}
+```

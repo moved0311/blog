@@ -11,6 +11,7 @@ lastUpdate: 2026-11-21
 
 - 吉他 Fender日廠tele NT\$24000 (2025/11)
 - 錄音介面 Focusrite Scarlett Solo 4代 NT\$4300 (2025/12)
+- Guitar Pro 8 NT\$1800
 - 耳機 NT\$700 / 導線 NT\$300 / A型架 NT\$300 / 背帶 NT\$200 / Pick 100個 NT\$200
 
 ## 學習資源
