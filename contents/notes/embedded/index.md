@@ -551,7 +551,7 @@ void start_converstion(void){
 
 System Clock(SYSCLK)
 
-假設 System clock = 16MHz\
+假設 System clock = 16MHz
 表示1秒可以跑16M cycles
 
 1個cycle = 1/16M = 62.5 ns
@@ -591,9 +591,10 @@ Update Event = 16M / (1600 \* 10000) = 1Hz， PSC = 1600 - 1，ARR = 10000 - 1
 
 EX13. PA5 LED一秒閃爍一次，使用TIM2的Compare mode，透過PA5的Alternate Function輸出。
 
-TIM1 registers:\
-CCMR: Capture/Compare Mode Register\
-OC1M[2:0]: bit4-bit6 →　Toggle mode (011)\
+TIM2_CH1是 AF01 Port PA5
+TIM1 registers:
+CCMR: Capture/Compare Mode Register
+OC1M[2:0]: bit4-bit6 →　Toggle mode (011)
 
 ```c
 #define OC_TOGGLE	((1U<<4) | (1U<<5))
