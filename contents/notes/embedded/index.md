@@ -623,3 +623,5 @@ int main(void){
 	while(1){}
 }
 ```
+
+EX14. Timer Input Capture（輸入捕捉），若將PA5接到PA6，捕捉PA6上升沿訊號
