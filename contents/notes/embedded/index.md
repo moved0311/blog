@@ -625,3 +625,102 @@ int main(void){
 ```
 
 EX14. Timer Input Capture（輸入捕捉），若將PA5接到PA6，捕捉PA6上升沿訊號
+
+## 7. Interrupts
+
+Interrupt(中斷) vs. Polling(輪巡)
+
+Interrupt Service Routine(ISR) / Interrupt Handler
+
+Nested Vector Interrupt Controller(NVIC)
+
+External Interrupt(EXTI)
+
+Interrupt Priority Registers(IPR)
+
+Interrupts會有狀態，Pending State / Active State
+如果同時發生多個Interrupts，Interrupts有不同的優先級(Priorities)。優先處理優先級高的，另一個會先Pending。
+
+| Interrupts | Priorities |
+| ---------- | ---------- |
+| RESET      | -3         |
+| NMI        | -2         |
+| HardFault  | -1         |
+
+數字越低優先級越高
+
+EX15. inputInterrupt : 按下B1按鈕後，觸發EXTI13中斷，切換LED狀態並透過UART傳送訊息
+
+```c
+#define GPIOCEN		    (1U<<2)
+#define SYSCFGEN		(1U<<14)
+
+void pc13_exti_init(void){
+	/*Disable global interrupts*/
+	__disable_irq();
+
+	/*Enable clock access for GPIOC*/
+	RCC->AHB1ENR |=GPIOCEN;
+
+	/*Set PC13 as input*/
+	GPIOC->MODER &=~(1U<<26);
+	GPIOC->MODER &=~(1U<<27);
+
+	/*Enable clock access to SYSCFG*/
+	RCC->APB2ENR |=SYSCFGEN;
+
+	/*Select PORTC for EXTI13*/
+	SYSCFG->EXTICR[3] |=(1U<<5);
+
+	/*Unmask EXTI13*/
+	EXTI->IMR |=(1U<<13);
+
+	/*Select falling edge trigger*/
+	EXTI->FTSR |=(1U<<13);
+
+	/* Enable EXTI13 line in NVIC
+	   NVIC_EnableIRQ 定義在core_cm4.h
+	   EXTI15_10_IRQn 定義在stm32f411xe.h
+	*/
+	NVIC_EnableIRQ(EXTI15_10_IRQn);
+
+	/* Enable global interrupts */
+	__enable_irq();
+}
+```
+
+[7.26 SYSCFG_EXTICR4](/pdf/embedded/reference_manual.pdf#page=142)
+[10.3.1 Interrupt mask register (EXTI_IMR)](/pdf/embedded/reference_manual.pdf#page=208)
+[10.3.4 Falling trigger selection register (EXTI_FTSR)](/pdf/embedded/reference_manual.pdf#page=209)
+
+```c
+int main(void){
+	/*1.Enable clock access to GPIOA*/
+	RCC->AHB1ENR |= GPIOAEN;
+
+	/*2.Set PA5 as output pin*/
+	GPIOA->MODER |= (1U<<10);
+	GPIOA->MODER &=~(1U<<11);
+
+	pc13_exti_init();
+	uart2_tx_init();
+
+	while(1){}
+}
+
+static void exti_callback(void){
+	printf("BTN Pressed...\n\r");
+	GPIOA->ODR ^=LED;
+}
+
+void EXTI15_10_IRQHandler(void) {
+	if((EXTI->PR & LINE13)!=0){
+		/*Clear PR flag*/
+		EXTI->PR |=LINE13;
+		//Do something...
+		exti_callback();
+	}
+}
+```
+
+function name must be "EXTI15_10_IRQHandler", already define in Startup folder.
